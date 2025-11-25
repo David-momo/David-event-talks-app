@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Today</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #333;
+        }
+
+        .search-container {
+            margin-top: 15px;
+        }
+
+        #category-search {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        #schedule-container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .talk, .break {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+
+        .talk:hover {
+            transform: translateY(-5px);
+        }
+
+        .talk h2 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+
+        .talk .time {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .talk .speakers {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .talk .categories {
+            margin-top: 15px;
+        }
+
+        .talk .category {
+            display: inline-block;
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .break {
+            text-align: center;
+            font-size: 1.2em;
+            color: #777;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks Today</h1>
+        <div class="search-container">
+            <input type="text" id="category-search" placeholder="Search by category...">
+        </div>
+    </header>
+    <main id="schedule-container">
+        <!-- Talks will be dynamically inserted here -->
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const scheduleContainer = document.getElementById('schedule-container');
+            const searchInput = document.getElementById('category-search');
+            const talksData = [
+              {
+                "title": "The Future of Artificial Intelligence",
+                "speakers": ["Dr. Evelyn Reed"],
+                "category": ["AI", "Machine Learning"],
+                "duration": "1 hour",
+                "description": "A deep dive into the trends and future possibilities of AI."
+              },
+              {
+                "title": "Quantum Computing: A New Paradigm",
+                "speakers": ["Prof. Alan Grant", "Dr. Ian Malcolm"],
+                "category": ["Quantum", "Computing"],
+                "duration": "1 hour",
+                "description": "Understanding the principles and potential of quantum computers."
+              },
+              {
+                "title": "Cybersecurity in a Connected World",
+                "speakers": ["John Hammond"],
+                "category": ["Security", "Cybersecurity"],
+                "duration": "1 hour",
+                "description": "Exploring the challenges and solutions in modern cybersecurity."
+              },
+              {
+                "title": "The Rise of Serverless Architectures",
+                "speakers": ["Dennis Nedry"],
+                "category": ["Cloud", "Serverless"],
+                "duration": "1 hour",
+                "description": "A look at the benefits and drawbacks of serverless computing."
+              },
+              {
+                "title": "WebAssembly: The Next Frontier",
+                "speakers": ["Ray Arnold", "Robert Muldoon"],
+                "category": ["Web", "Performance"],
+                "duration": "1 hour",
+                "description": "An introduction to WebAssembly and its impact on web development."
+              },
+              {
+                "title": "Ethical Hacking and a Secure SDLC",
+                "speakers": ["Henry Wu"],
+                "category": ["Security", "Development"],
+                "duration": "1 hour",
+                "description": "Integrating security practices into the software development lifecycle."
+              }
+            ];
+
+            renderSchedule(talksData);
+
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const filteredTalks = talksData.filter(talk => {
+                    return talk.category.some(category => category.toLowerCase().includes(searchTerm));
+                });
+                renderSchedule(filteredTalks);
+            });
+
+            function renderSchedule(talks) {
+                scheduleContainer.innerHTML = '';
+                let startTime = new Date();
+                startTime.setHours(10, 0, 0, 0);
+
+                talks.forEach((talk, index) => {
+                    const talkElement = createTalkElement(talk, startTime);
+                    scheduleContainer.appendChild(talkElement);
+
+                    startTime.setHours(startTime.getHours() + 1);
+
+                    if (index === 2) { // Lunch break after the 3rd talk
+                        const breakElement = createBreakElement('Lunch Break', startTime);
+                        scheduleContainer.appendChild(breakElement);
+                        startTime.setHours(startTime.getHours() + 1);
+                    } else if (index < talks.length - 1) {
+                        startTime.setMinutes(startTime.getMinutes() + 10);
+                    }
+                });
+            }
+
+            function createTalkElement(talk, time) {
+                const talkDiv = document.createElement('div');
+                talkDiv.classList.add('talk');
+
+                const timeString = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const endTime = new Date(time);
+                endTime.setHours(endTime.getHours() + 1);
+                const endTimeString = endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                talkDiv.innerHTML = `
+                    <div class="time">${timeString} - ${endTimeString}</div>
+                    <h2>${talk.title}</h2>
+                    <div class="speakers">${talk.speakers.join(', ')}</div>
+                    <p>${talk.description}</p>
+                    <div class="categories">
+                        ${talk.category.map(cat => `<span class="category">${cat}</span>`).join('')}
+                    </div>
+                `;
+                return talkDiv;
+            }
+
+            function createBreakElement(title, time) {
+                const breakDiv = document.createElement('div');
+                breakDiv.classList.add('break');
+
+                const timeString = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const endTime = new Date(time);
+                endTime.setHours(endTime.getHours() + 1);
+                const endTimeString = endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                breakDiv.innerHTML = `
+                    <div class="time">${timeString} - ${endTimeString}</div>
+                    <div>${title}</div>
+                `;
+                return breakDiv;
+            }
+        });
+    </script>
+</body>
+</html>

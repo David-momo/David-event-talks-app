@@ -1,0 +1,44 @@
+[
+  {
+    "title": "The Future of Artificial Intelligence",
+    "speakers": ["Dr. Evelyn Reed"],
+    "category": ["AI", "Machine Learning"],
+    "duration": "1 hour",
+    "description": "A deep dive into the trends and future possibilities of AI."
+  },
+  {
+    "title": "Quantum Computing: A New Paradigm",
+    "speakers": ["Prof. Alan Grant", "Dr. Ian Malcolm"],
+    "category": ["Quantum", "Computing"],
+    "duration": "1 hour",
+    "description": "Understanding the principles and potential of quantum computers."
+  },
+  {
+    "title": "Cybersecurity in a Connected World",
+    "speakers": ["John Hammond"],
+    "category": ["Security", "Cybersecurity"],
+    "duration": "1 hour",
+    "description": "Exploring the challenges and solutions in modern cybersecurity."
+  },
+  {
+    "title": "The Rise of Serverless Architectures",
+    "speakers": ["Dennis Nedry"],
+    "category": ["Cloud", "Serverless"],
+    "duration": "1 hour",
+    "description": "A look at the benefits and drawbacks of serverless computing."
+  },
+  {
+    "title": "WebAssembly: The Next Frontier",
+    "speakers": ["Ray Arnold", "Robert Muldoon"],
+    "category": ["Web", "Performance"],
+    "duration": "1 hour",
+    "description": "An introduction to WebAssembly and its impact on web development."
+  },
+  {
+    "title": "Ethical Hacking and a Secure SDLC",
+    "speakers": ["Henry Wu"],
+    "category": ["Security", "Development"],
+    "duration": "1 hour",
+    "description": "Integrating security practices into the software development lifecycle."
+  }
+]
